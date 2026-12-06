@@ -1,0 +1,75 @@
+[KO1] IF persons = 2 THEN CAR = unacc    # A two-seater cannot serve as a family car.
+[KO2] IF safety = low THEN CAR = unacc    # Low safety is unacceptable regardless of price or comfort.
+[PR01] IF buying = vhigh AND maint in {high, vhigh} THEN PRICE = vhigh
+[PR02] IF buying = vhigh AND maint in {low, med} THEN PRICE = high
+[PR03] IF buying = high AND maint = vhigh THEN PRICE = vhigh
+[PR04] IF buying = high AND maint in {high, med} THEN PRICE = high
+[PR05] IF buying = high AND maint = low THEN PRICE = med
+[PR06] IF buying = med AND maint in {high, vhigh} THEN PRICE = high
+[PR07] IF buying = med AND maint = med THEN PRICE = med
+[PR08] IF buying = med AND maint = low THEN PRICE = low
+[PR09] IF buying = low AND maint = vhigh THEN PRICE = high
+[PR10] IF buying = low AND maint = high THEN PRICE = med
+[PR11] IF buying = low AND maint in {low, med} THEN PRICE = low
+[CO01] IF doors = 2 AND persons = 4 AND lug_boot = small THEN COMFORT = low
+[CO02] IF doors = 2 AND persons = 4 AND lug_boot in {big, med} THEN COMFORT = acc
+[CO03] IF doors = 2 AND persons = more AND lug_boot = small THEN COMFORT = low
+[CO04] IF doors = 2 AND persons = more AND lug_boot in {big, med} THEN COMFORT = acc
+[CO05] IF doors = 3 AND persons = 4 AND lug_boot in {med, small} THEN COMFORT = acc
+[CO06] IF doors = 3 AND persons = 4 AND lug_boot = big THEN COMFORT = good
+[CO07] IF doors = 3 AND persons = more AND lug_boot = small THEN COMFORT = acc
+[CO08] IF doors = 3 AND persons = more AND lug_boot = med THEN COMFORT = good
+[CO09] IF doors = 3 AND persons = more AND lug_boot = big THEN COMFORT = high
+[CO10] IF doors = 4 AND persons = 4 AND lug_boot = small THEN COMFORT = acc
+[CO11] IF doors = 4 AND persons = 4 AND lug_boot = med THEN COMFORT = good
+[CO12] IF doors = 4 AND persons = 4 AND lug_boot = big THEN COMFORT = high
+[CO13] IF doors = 4 AND persons = more AND lug_boot = small THEN COMFORT = good
+[CO14] IF doors = 4 AND persons = more AND lug_boot in {big, med} THEN COMFORT = high
+[CO15] IF doors = 5more AND persons = 4 AND lug_boot = small THEN COMFORT = acc
+[CO16] IF doors = 5more AND persons = 4 AND lug_boot = med THEN COMFORT = good
+[CO17] IF doors = 5more AND persons = 4 AND lug_boot = big THEN COMFORT = high
+[CO18] IF doors = 5more AND persons = more AND lug_boot = small THEN COMFORT = good
+[CO19] IF doors = 5more AND persons = more AND lug_boot in {big, med} THEN COMFORT = high
+[TE01] IF COMFORT = low AND safety = med THEN TECH = poor
+[TE02] IF COMFORT = low AND safety = high THEN TECH = satisf
+[TE03] IF COMFORT = acc AND safety = med THEN TECH = satisf
+[TE04] IF COMFORT = acc AND safety = high THEN TECH = good
+[TE05] IF COMFORT = good AND safety = med THEN TECH = satisf
+[TE06] IF COMFORT = good AND safety = high THEN TECH = good
+[TE07] IF COMFORT = high AND safety = med THEN TECH = good
+[TE08] IF COMFORT = high AND safety = high THEN TECH = vgood
+[CA01] IF PRICE = vhigh AND TECH in {good, poor, satisf} THEN CAR = unacc
+[CA02] IF PRICE = vhigh AND TECH = vgood THEN CAR = acc
+[CA03] IF PRICE = high AND TECH in {poor, satisf} THEN CAR = unacc
+[CA04] IF PRICE = high AND TECH in {good, vgood} THEN CAR = acc
+[CA05] IF PRICE = med AND TECH = poor THEN CAR = unacc
+[CA06] IF PRICE = med AND TECH in {good, satisf} THEN CAR = acc
+[CA07] IF PRICE = med AND TECH = vgood THEN CAR = good
+[CA08] IF PRICE = low AND TECH = poor THEN CAR = unacc
+[CA09] IF PRICE = low AND TECH = satisf THEN CAR = acc
+[CA10] IF PRICE = low AND TECH = good THEN CAR = good
+[CA11] IF PRICE = low AND TECH = vgood THEN CAR = vgood
+
+# Example explanation traces
+Input: {'buying': 'vhigh', 'maint': 'vhigh', 'doors': '2', 'persons': '2', 'lug_boot': 'small', 'safety': 'low'}
+  fired [KO1] IF persons = 2 THEN CAR = unacc
+  => CAR = unacc  (1 recognise-act cycles)
+
+Input: {'buying': 'med', 'maint': 'high', 'doors': '3', 'persons': 'more', 'lug_boot': 'big', 'safety': 'low'}
+  fired [KO2] IF safety = low THEN CAR = unacc
+  => CAR = unacc  (1 recognise-act cycles)
+
+Input: {'buying': 'low', 'maint': 'low', 'doors': '4', 'persons': 'more', 'lug_boot': 'big', 'safety': 'high'}
+  fired [CO14] IF doors = 4 AND persons = more AND lug_boot in {big, med} THEN COMFORT = high
+  fired [PR11] IF buying = low AND maint in {low, med} THEN PRICE = low
+  fired [TE08] IF COMFORT = high AND safety = high THEN TECH = vgood
+  fired [CA11] IF PRICE = low AND TECH = vgood THEN CAR = vgood
+  => CAR = vgood  (4 recognise-act cycles)
+
+Input: {'buying': 'low', 'maint': 'low', 'doors': '5more', 'persons': 'more', 'lug_boot': 'big', 'safety': 'high'}
+  fired [CO19] IF doors = 5more AND persons = more AND lug_boot in {big, med} THEN COMFORT = high
+  fired [PR11] IF buying = low AND maint in {low, med} THEN PRICE = low
+  fired [TE08] IF COMFORT = high AND safety = high THEN TECH = vgood
+  fired [CA11] IF PRICE = low AND TECH = vgood THEN CAR = vgood
+  => CAR = vgood  (4 recognise-act cycles)
+

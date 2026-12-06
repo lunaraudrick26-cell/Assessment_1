@@ -1,0 +1,146 @@
+{
+  "Car Evaluation": {
+    "dataset": "Car Evaluation",
+    "instances": 1728,
+    "attributes": 6,
+    "categorical": 6,
+    "numeric": 0,
+    "classes": 4,
+    "missing_cells_pct": 0.0,
+    "majority_share_pct": 70.02314814814815,
+    "imbalance_ratio": 18.615384615384617,
+    "distinct_attribute_vectors": 1728,
+    "consistency_ceiling_pct": 100.0,
+    "unique_vector_pct": 100.0,
+    "input_space_size": 1728.0,
+    "input_space_coverage_pct": 100.0,
+    "cv": {
+      "ZeroR": {
+        "accuracy": 0.7002352466729399,
+        "balanced_accuracy": 0.25,
+        "macro_f1": 0.20592277866778114,
+        "kappa": 0.0,
+        "accuracy_sd": 0.0017145476402759012,
+        "macro_f1_sd": 0.000296127786585224
+      },
+      "OneR": {
+        "accuracy": 0.7002352466729399,
+        "balanced_accuracy": 0.25,
+        "macro_f1": 0.20592277866778114,
+        "kappa": 0.0,
+        "accuracy_sd": 0.0017145476402759012,
+        "macro_f1_sd": 0.000296127786585224,
+        "chosen_attribute": "buying"
+      },
+      "PRISM": {
+        "accuracy": 0.903948783438634,
+        "balanced_accuracy": 0.7429964174581399,
+        "macro_f1": 0.7923716051208656,
+        "kappa": 0.7700015655758088,
+        "accuracy_sd": 0.020194388251381857,
+        "macro_f1_sd": 0.0601710959800116,
+        "rules": 219.1,
+        "conditions": 1158.3,
+        "default_used_pct": 7.233835192902271,
+        "fit_seconds": 0.028959035873413086,
+        "pruned": false
+      }
+    }
+  },
+  "Credit Risk": {
+    "dataset": "Credit Risk",
+    "instances": 32581,
+    "attributes": 11,
+    "categorical": 4,
+    "numeric": 7,
+    "classes": 2,
+    "missing_cells_pct": 1.1191687291254524,
+    "majority_share_pct": 78.18360394094718,
+    "imbalance_ratio": 3.5837084974676423,
+    "distinct_attribute_vectors": 30059,
+    "consistency_ceiling_pct": 99.16515760719437,
+    "unique_vector_pct": 92.25929222553022,
+    "input_space_size": 37800000.0,
+    "input_space_coverage_pct": 0.07952116402116402,
+    "cv": {
+      "ZeroR": {
+        "accuracy": 0.7818360394438708,
+        "balanced_accuracy": 0.5,
+        "macro_f1": 0.4387811322261047,
+        "kappa": 0.0,
+        "accuracy_sd": 0.00012760641169064338,
+        "macro_f1_sd": 4.0187905369251114e-05
+      },
+      "OneR": {
+        "accuracy": 0.8154445422046065,
+        "balanced_accuracy": 0.6733835006480465,
+        "macro_f1": 0.6929050687823353,
+        "kappa": 0.39053239716122845,
+        "accuracy_sd": 0.006536548735144395,
+        "macro_f1_sd": 0.01166009165169443,
+        "chosen_attribute": "loan_grade"
+      },
+      "PRISM": {
+        "accuracy": 0.8898130426371813,
+        "balanced_accuracy": 0.7945832166793906,
+        "macro_f1": 0.821902672101143,
+        "kappa": 0.6456740209828887,
+        "accuracy_sd": 0.006181965401822142,
+        "macro_f1_sd": 0.010742887766622295,
+        "rules": 276.8,
+        "conditions": 1221.4,
+        "default_used_pct": 19.597447574464894,
+        "fit_seconds": 0.374322772026062,
+        "pruned": true
+      }
+    }
+  },
+  "Adult": {
+    "dataset": "Adult",
+    "instances": 48842,
+    "attributes": 14,
+    "categorical": 8,
+    "numeric": 6,
+    "classes": 2,
+    "missing_cells_pct": 0.9454684785342825,
+    "majority_share_pct": 76.07182343065395,
+    "imbalance_ratio": 3.179173440574998,
+    "distinct_attribute_vectors": 31531,
+    "consistency_ceiling_pct": 92.80332500716597,
+    "unique_vector_pct": 64.55714344211948,
+    "input_space_size": 15240960000.0,
+    "input_space_coverage_pct": 0.00020688329344083312,
+    "cv": {
+      "ZeroR": {
+        "accuracy": 0.7607182352166999,
+        "balanced_accuracy": 0.5,
+        "macro_f1": 0.432049954061953,
+        "kappa": 0.0,
+        "accuracy_sd": 9.418661374134425e-05,
+        "macro_f1_sd": 3.0380369068374942e-05
+      },
+      "OneR": {
+        "accuracy": 0.7797388083160857,
+        "balanced_accuracy": 0.5860199338537015,
+        "macro_f1": 0.5931734324300308,
+        "kappa": 0.2212717069586445,
+        "accuracy_sd": 0.006550746402316996,
+        "macro_f1_sd": 0.014737023332664464,
+        "chosen_attribute": "education"
+      },
+      "PRISM": {
+        "accuracy": 0.820114111040416,
+        "balanced_accuracy": 0.7298013017855373,
+        "macro_f1": 0.7404357294293508,
+        "kappa": 0.4817562118933081,
+        "accuracy_sd": 0.006348293354870518,
+        "macro_f1_sd": 0.010532373629864998,
+        "rules": 555.9,
+        "conditions": 5144.6,
+        "default_used_pct": 29.163505507927205,
+        "fit_seconds": 2.695181679725647,
+        "pruned": true
+      }
+    }
+  }
+}

@@ -5,6 +5,8 @@ For each dataset that could be obtained (Car Evaluation, Credit Risk, Adult) we 
   * the *consistency ceiling*: the best accuracy ANY crisp rule set over the (discretised)
     attributes could reach, i.e. sum over identical attribute vectors of the majority label
     count / n.  A ceiling well below 100 % means irreducible conflict for crisp rules;
+    (note: when almost every vector is unique the ceiling is trivially high, so we also report
+    the share of the discretised input space that the data actually covers);
   * 10-fold stratified CV of three rule-based learners: ZeroR, OneR and PRISM.
     Numeric attributes are discretised into 5 equal-frequency bins fitted on each training
     fold only.  PRISM is pre-pruned (min_cov=10, min_precision=0.9) on the noisy datasets,
@@ -38,6 +40,7 @@ def profile(name, d, cat, num, target, classes):
     g = pd.crosstab(key, d[target])
     ceiling = g.max(axis=1).sum() / len(d)
     vc = d[target].value_counts()
+    space = float(np.prod([full[a].nunique() for a in attrs]))
     return {
         "dataset": name, "instances": len(d), "attributes": len(attrs),
         "categorical": len(cat), "numeric": len(num),
@@ -48,6 +51,9 @@ def profile(name, d, cat, num, target, classes):
         "imbalance_ratio": vc.max() / vc.min(),
         "distinct_attribute_vectors": int(len(g)),
         "consistency_ceiling_pct": 100 * ceiling,
+        "unique_vector_pct": 100 * len(g) / len(d),
+        "input_space_size": space,
+        "input_space_coverage_pct": 100 * len(g) / space,
     }
 
 

@@ -1,0 +1,12 @@
+PRICE,TECH,true,es,n
+high,satisf,acc,unacc,49
+vhigh,vgood,unacc,acc,21
+low,satisf,good,acc,21
+low,good,vgood,good,18
+med,vgood,vgood,good,14
+med,satisf,unacc,acc,12
+med,good,vgood,acc,12
+med,vgood,acc,good,7
+low,poor,acc,unacc,3
+low,satisf,unacc,acc,3
+med,poor,acc,unacc,2

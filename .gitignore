@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+paper/page-*.jpg
+node_modules/

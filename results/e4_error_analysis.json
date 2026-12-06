@@ -1,0 +1,33 @@
+{
+  "prism_full_rules": 248,
+  "prism_top_rules": [
+    [
+      "persons=2",
+      "unacc",
+      576
+    ],
+    [
+      "safety=low",
+      "unacc",
+      384
+    ],
+    [
+      "buying=vhigh AND maint=high",
+      "unacc",
+      48
+    ],
+    [
+      "maint=vhigh AND buying=high",
+      "unacc",
+      48
+    ],
+    [
+      "buying=vhigh AND maint=vhigh",
+      "unacc",
+      48
+    ]
+  ],
+  "es_under_estimates": 119,
+  "es_over_estimates": 43,
+  "es_errors_total": 162
+}
