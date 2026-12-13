@@ -1,7 +1,7 @@
 // Paper content. Block types: h1, h2, p, table, fig, eq.  Inline *italic* and **bold** supported.
 module.exports = {
 title: "Knowledge-Engineered versus Induced Rules: A Forward-Chaining Expert System and PRISM Compared on Car Acceptability Classification",
-byline: "Module: Rule-Based Artificial Intelligence  |  Author: [Student name / ID]  |  Word count: 2929 (body text; excludes tables, captions and references)",
+byline: "Module: Rule-Based Artificial Intelligence  |  Author: [Student name / ID]  |  Word count: 2950 (body text; excludes tables, captions and references)",
 blocks: [
 {h1: "1. Introduction"},
 {p: "Rule-based (RB) artificial intelligence represents knowledge as explicit IF–THEN productions that a person can read, audit and challenge. Expert systems such as MYCIN showed in the 1970s and 1980s that a few hundred well-chosen rules could match specialist judgement in narrow domains (Buchanan and Shortliffe, 1984). Their weakness was equally well documented: eliciting rules from experts is slow, costly and error-prone, the so-called knowledge-acquisition bottleneck (Hayes-Roth, Waterman and Lenat, 1983; Feigenbaum, 1984). Rule induction answered this by learning rules directly from labelled examples, from early covering algorithms (Michalski, 1969) to PRISM (Cendrowska, 1987), CN2 (Clark and Niblett, 1989) and RIPPER (Cohen, 1995)."},
@@ -21,7 +21,7 @@ blocks: [
 
 {h1: "3. Methodology"},
 {h2: "3.1 Dataset screening and selection"},
-{p: "Each obtainable dataset was profiled and then tested with three RB learners (ZeroR, OneR and PRISM) under stratified 10-fold cross-validation (Kohavi, 1995). Numeric attributes were discretised into five equal-frequency bins fitted on each training fold only, and missing values were treated as a separate category. On the two noisy datasets, PRISM was pre-pruned (minimum coverage 10, precision target 0.9), because without pruning it produced thousands of single-instance rules. A key diagnostic was *input-space coverage*: the share of all possible discretised attribute combinations that actually occur in the data. Table 1 summarises the screening."},
+{p: "The three obtainable datasets were taken from their official sources (UCI and Kaggle) and verified byte for byte against them by SHA-256 checksum. Each was profiled and then tested with three RB learners (ZeroR, OneR and PRISM) under stratified 10-fold cross-validation (Kohavi, 1995). Numeric attributes were discretised into five equal-frequency bins fitted on each training fold only, and missing values were treated as a separate category. On the two noisy datasets, PRISM was pre-pruned (minimum coverage 10, precision target 0.9), because without pruning it produced thousands of single-instance rules. A key diagnostic was *input-space coverage*: the share of all possible discretised attribute combinations that actually occur in the data. Table 1 summarises the screening."},
 {table: "t1"},
 {p: "Car Evaluation is a complete truth table: each of its 1,728 possible attribute combinations occurs exactly once with a single label. A correct rule set could therefore reach 100% accuracy, and any error is the fault of the rules rather than of label noise. Its attributes are all symbolic, so no discretisation choices distort the results, and its documented concept structure allows a knowledge-engineered system to be designed and its errors traced to specific rules. Credit Risk was the strongest alternative (PRISM kappa 0.65; loan grade alone beats the majority baseline). However, seven of its eleven attributes are continuous, so the results depend on binning, and the data cover under 0.1% of the input space. Adult gave the weakest rules (kappa 0.48; 29% of cases reached the default rule), and its protected attributes raise fairness concerns for any rule that tests sex or race. The Food dataset was assessed qualitatively: it has no single canonical source or target, and a nutritional class label is likely to be computed by a published points scheme, which a rule learner would simply rediscover. Car Evaluation was therefore selected; its synthetic nature is revisited in Section 5."},
 {h2: "3.2 System A: forward-chaining expert system"},
@@ -35,7 +35,7 @@ blocks: [
 {p: "Four experiments were run with fixed random seeds. **E1** used 10 × 10 repeated stratified cross-validation to compare System A, System B, OneR and ZeroR. System A was scored on the same test folds although it does not train. Metrics were accuracy, balanced accuracy, macro-F1, Cohen's kappa, per-class precision, recall and F1, rule count, conditions per rule, default-rule usage and run time. Differences across the 100 folds were tested with the corrected resampled *t*-test, which allows for overlapping training sets (Nadeau and Bengio, 2003). McNemar's test was applied to the pooled predictions of the first 10-fold run (Dietterich, 1998). **E2** produced a learning curve: PRISM was trained on 1–90% of the data (30 random repeats per size) and both systems were tested on the remaining instances. **E3** measured robustness by flipping 0–30% of the *training* labels to a different class while keeping the test labels clean. **E4** analysed System A's errors through its intermediate concepts and compared them with the rules PRISM induced from all 1,728 cases."},
 
 {h1: "4. Results"},
-{p: "Table 2 reports E1. The two systems are statistically indistinguishable on accuracy (90.6% vs 90.5%; corrected *t* = 0.13, *p* = 0.90) and on kappa (*p* = 0.44). McNemar's test agrees: in the first run, System A alone was right on 115 cases and PRISM alone on 113 (χ² = 0.004, *p* = 0.95), and both were wrong on only 49 of 1,728 cases. PRISM's macro-F1 is higher by 0.059 (*p* = 0.046). This gap comes almost entirely from the 'vgood' class, where System A's recall is only 0.33 against PRISM's 0.67. System A is better on 'acc' and on 'good' recall (0.70 vs 0.53). Both systems far exceed OneR, which collapses to the majority class because no single attribute separates any minority class."},
+{p: "Table 2 reports E1. The two systems are statistically indistinguishable on accuracy (90.6% vs 90.5%; corrected *t* = 0.13, *p* = 0.90) and on kappa (*p* = 0.44). McNemar's test agrees: in the first run, System A alone was right on 115 cases and PRISM alone on 113 (χ² = 0.004, *p* = 0.95), and both were wrong on only 49 of 1,728 cases. PRISM's macro-F1 is higher by 0.059 (*p* = 0.046). This gap comes almost entirely from the 'vgood' class, where System A's recall is only 0.325 against PRISM's 0.67. System A is better on 'acc' and on 'good' recall (0.70 vs 0.53). Both systems far exceed OneR, which collapses to the majority class because no single attribute separates any minority class."},
 {table: "t2"},
 {fig: "fig3_confusion.png", caption: "Figure 1. Row-normalised confusion matrices (%) pooled over 10 × 10-fold CV."},
 {p: "Figure 1 shows different kinds of error. System A's errors are ordinal and conservative: 119 of its 162 full-data errors underestimate the true grade, and none spans more than two grades. PRISM labels 29% of 'vgood' and 13% of 'good' cars 'unacc', because these cases fall through to the default rule (7.1% of test instances)."},
@@ -99,7 +99,7 @@ tables: {
        ["Test cases to default rule", "0%", "7.1%"],
        ["Labelled data needed", "None", "Training folds"],
        ["Training time", "—", "0.03 s"],
-       ["Inference time / case", "0.023 ms", "0.008 ms"],
+       ["Inference time / case", "0.023 ms", "0.007 ms"],
       ]},
 },
 
@@ -131,7 +131,7 @@ references: [
 "Rudin, C. (2019) 'Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead', *Nature Machine Intelligence*, 1(5), pp. 206–215.",
 "Russell, S. and Norvig, P. (2021) *Artificial Intelligence: A Modern Approach*. 4th edn. Hoboken, NJ: Pearson.",
 "Sokolova, M. and Lapalme, G. (2009) 'A systematic analysis of performance measures for classification tasks', *Information Processing & Management*, 45(4), pp. 427–437.",
-"Tse, L. (n.d.) *Credit Risk Dataset* [Dataset]. Kaggle. Available at: https://www.kaggle.com/datasets/laotse/credit-risk-dataset (Accessed: 6 December 2026).",
+"Tse, L. (n.d.) *Credit Risk Dataset* [Dataset]. Kaggle. Available at: https://www.kaggle.com/datasets/laotse/credit-risk-dataset (Accessed: 13 December 2026).",
 "Zupan, B., Bohanec, M., Bratko, I. and Demšar, J. (1997) 'Machine learning by function decomposition', in *Proceedings of the 14th International Conference on Machine Learning*. San Francisco: Morgan Kaufmann, pp. 421–429.",
 ],
 };

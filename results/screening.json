@@ -42,7 +42,7 @@
         "rules": 219.1,
         "conditions": 1158.3,
         "default_used_pct": 7.233835192902271,
-        "fit_seconds": 0.028959035873413086,
+        "fit_seconds": 0.02661161422729492,
         "pruned": false
       }
     }
@@ -90,7 +90,7 @@
         "rules": 276.8,
         "conditions": 1221.4,
         "default_used_pct": 19.597447574464894,
-        "fit_seconds": 0.374322772026062,
+        "fit_seconds": 0.302449631690979,
         "pruned": true
       }
     }
@@ -138,7 +138,7 @@
         "rules": 555.9,
         "conditions": 5144.6,
         "default_used_pct": 29.163505507927205,
-        "fit_seconds": 2.695181679725647,
+        "fit_seconds": 2.1918224811553957,
         "pruned": true
       }
     }

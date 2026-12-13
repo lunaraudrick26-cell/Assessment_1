@@ -16,11 +16,13 @@ rule-base size, data requirements and robustness to label noise?
 ## Repository layout
 
 ```
-data/      car_evaluation.csv, credit_risk_dataset.csv, adult.csv (+ adult.names), DATA_SOURCES.md
+data/      official files: car.data (UCI), adult.data/.test/.names (UCI), credit_risk_dataset.csv (Kaggle)
+           + CHECKSUMS.sha256, DATA_SOURCES.md
 src/
   rbai/expert_system.py   System A: engine + car knowledge base
   rbai/induction.py       System B: PRISM; OneR, ZeroR, encoder, quantile discretiser
   rbai/data.py            loaders + metrics
+  verify_data.py          checks every data file is byte-identical to the official download
   screen_datasets.py      Stage 1: screens all candidate datasets
   run_car_experiments.py  Stage 2: E1 CV comparison, E2 learning curve, E3 label noise, E4 errors
   make_figures.py         figures used in the paper
@@ -32,6 +34,7 @@ paper/     RB_AI_Car_Evaluation_Paper.docx / .pdf (two-column), build_paper.js, 
 
 ```bash
 pip install -r requirements.txt
+python src/verify_data.py           # all five files must print OK
 python src/screen_datasets.py        # ~40 s
 python src/run_car_experiments.py    # ~30 s
 python src/make_figures.py
@@ -53,6 +56,11 @@ All random seeds are fixed (screening 42, experiments 2026).
 Accuracy difference not significant (corrected resampled t-test p = 0.90; McNemar p = 0.95).
 PRISM is better on the rare `vgood` class; the expert system wins with < ~1,200 training cases
 and with ≥ 5 % label noise. See `paper/` for the full analysis.
+
+## Data provenance
+
+All data are the official originals from the UCI Machine Learning Repository and Kaggle,
+verified by SHA-256 (see `data/DATA_SOURCES.md`).
 
 ## Dataset screening (why Car Evaluation)
 

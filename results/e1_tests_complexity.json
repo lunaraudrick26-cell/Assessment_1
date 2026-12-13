@@ -36,7 +36,7 @@
       "avg_conditions_per_rule": 2.3333333333333335,
       "default_used_pct": 0.0,
       "fit_s": 0.0,
-      "predict_ms_per_instance": 0.02259967013891113
+      "predict_ms_per_instance": 0.02261874594907717
     },
     "PRISM": {
       "rules": 219.16,
@@ -44,8 +44,8 @@
       "conditions": 1158.17,
       "avg_conditions_per_rule": 5.308810047671434,
       "default_used_pct": 7.106734776179594,
-      "fit_s": 0.02790426152000805,
-      "predict_ms_per_instance": 0.00808931887519404
+      "fit_s": 0.02570945672000036,
+      "predict_ms_per_instance": 0.007453456494825411
     }
   },
   "es_full_data": {
