@@ -1,10 +1,19 @@
 # Data sources
 
-| File | Dataset | Original source | Copy obtained from |
+Every file in this folder is the official original, byte for byte. `CHECKSUMS.sha256` lists
+their SHA-256 values and `python src/verify_data.py` checks them.
+
+| File | Dataset | Official source | SHA-256 (first 16) |
 |---|---|---|---|
-| `car_evaluation.csv` | Car Evaluation (1,728 × 7) | Bohanec (1988), UCI ML Repository, doi:10.24432/C5JP48 | R package `ucidata` (coatless/ucidata, `data/car_eval.rda`), decoded to CSV; class counts verified against UCI (1210/384/69/65) |
-| `credit_risk_dataset.csv` | Credit Risk (32,581 × 12) | Tse, L. Kaggle `laotse/credit-risk-dataset` | GitHub mirror gizemnurbektas/CreditRisk-Model; counts verified (7,108 defaults) |
-| `adult.csv`, `adult.names` | Adult / Census Income (48,842 × 15, train + test combined) | Becker & Kohavi (1996), UCI, doi:10.24432/C5XW20 | GitHub mirror jbrownlee/Datasets (`adult-all.csv`) |
+| `car.data` | Car Evaluation, 1,728 × 7 | UCI ML Repository, `car+evaluation.zip` — Bohanec (1988), doi:10.24432/C5JP48 | `b703a9ac69f11e64` |
+| `adult.data`, `adult.test`, `adult.names` | Adult / Census Income, 32,561 + 16,281 rows | UCI ML Repository, `adult.zip` — Becker & Kohavi (1996), doi:10.24432/C5XW20 | `5b00264637dbfec3`, `a2a9044bc167a35b`, `c248284c0b5de30c` |
+| `credit_risk_dataset.csv` | Credit Risk, 32,581 × 12 | Kaggle, `laotse/credit-risk-dataset` — Tse (n.d.) | `ce3c6d2167717bf1` |
+
+**How they were verified (13 Dec 2026).** The UCI archives were downloaded in a browser and
+unzipped there, and each extracted file's SHA-256 was recorded; the files here match those values
+exactly. The Kaggle CSV was downloaded from Kaggle directly. Earlier working copies obtained from
+GitHub mirrors were checked against these official files and found byte-identical, so no result
+changed.
 
 The module's Food dataset has no single canonical public file or target, so it was assessed
 qualitatively in the paper rather than run.

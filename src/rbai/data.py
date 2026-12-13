@@ -19,8 +19,9 @@ ADULT_COLS = ["age", "workclass", "fnlwgt", "education", "education_num", "marit
 
 
 def load_car():
-    d = pd.read_csv(os.path.join(DATA, "car_evaluation.csv"), dtype=str)
-    d = d.rename(columns={"class_value": "target"})
+    """UCI car.data (official file, no header): 6 attributes + class."""
+    d = pd.read_csv(os.path.join(DATA, "car.data"), header=None, dtype=str,
+                    names=CAR_ATTRS + ["target"])
     return d, CAR_ATTRS, [], "target", CAR_CLASSES
 
 
@@ -34,8 +35,12 @@ def load_credit():
 
 
 def load_adult():
-    d = pd.read_csv(os.path.join(DATA, "adult.csv"), header=None, names=ADULT_COLS,
-                    skipinitialspace=True)
+    """UCI adult.data + adult.test (official files). adult.test starts with a
+    '|1x3 Cross validator' line and its labels end in '.', which is stripped."""
+    kw = dict(header=None, names=ADULT_COLS, skipinitialspace=True)
+    tr = pd.read_csv(os.path.join(DATA, "adult.data"), **kw)
+    te = pd.read_csv(os.path.join(DATA, "adult.test"), skiprows=1, **kw)
+    d = pd.concat([tr, te], ignore_index=True)
     d["target"] = d["income"].str.replace(".", "", regex=False)
     cat = ["workclass", "education", "marital_status", "occupation", "relationship", "race",
            "sex", "native_country"]
