@@ -1,4 +1,4 @@
-"""Figures for the paper (single-column width, 300 dpi). Colours: validated categorical
+"""Result figures (single-column width, 300 dpi). Colours: validated categorical
 slots 1-3 (blue, orange, aqua) in fixed order; markers + line styles give secondary encoding."""
 import json, os, sys
 import numpy as np

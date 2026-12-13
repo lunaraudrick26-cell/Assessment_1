@@ -67,6 +67,39 @@ Accuracy difference not significant (corrected resampled t-test p = 0.90; McNema
 PRISM is better on the rare `vgood` class; the expert system wins with fewer than ~1,200 training
 cases and with 5 % or more label noise.
 
+## Analysis
+
+**Overall.** The 51 hand-written rules match PRISM's 219 induced rules on accuracy (90.6 % vs 90.5 %)
+and kappa (0.79 vs 0.77) without seeing a single labelled example. PRISM scores higher on macro-F1
+(0.78 vs 0.72) almost entirely because it recognises more of the rare `vgood` cars (recall 0.67 vs
+0.325); the expert system's top-grade rule is too cautious. PRISM's two strongest induced rules
+(`persons = 2 → unacc`, `safety = low → unacc`) are exactly the expert system's two veto rules.
+
+![Confusion matrices](results/figures/fig3_confusion.png)
+
+**Error types.** The expert system's errors are ordinal and conservative: 119 of its 162 errors on the
+full data underestimate the true grade, and none is more than two grades out. PRISM's rules average
+5.3 of 6 possible conditions, so 7.1 % of unseen cars match no rule and fall to the default class
+`unacc` — the source of its least plausible errors (29 % of `vgood` cars rated `unacc`).
+
+![Learning curve](results/figures/fig1_learning_curve.png)
+
+**Data requirements (E2).** With 17 training cars PRISM reaches 69.4 % accuracy and with 173 cars
+80.6 %, while the expert system stays at ~90.6 %. PRISM overtakes it on macro-F1 only with at least
+1,210 training cars (70 % of the whole domain).
+
+![Label noise](results/figures/fig2_label_noise.png)
+
+**Robustness (E3).** The expert system is unaffected by label noise because it never reads labels.
+PRISM falls from 90.2 % to 72.5 % accuracy at 30 % noise while its rule base grows from 219 to 986
+rules, and is already below the expert system at 5 % noise. Pre-pruning (min. coverage 3, precision
+0.8) gives the best clean-data result (92.6 % accuracy, macro-F1 0.815, 95 rules) but degrades faster
+than plain PRISM beyond 15 % noise.
+
+**Limitations.** Car Evaluation is synthetic and noise-free, so expert knowledge is easier to state
+than in most real domains; System A reflects one knowledge engineer's judgement; PRISM is one of
+several rule inducers (RIPPER or CN2 would likely narrow the minority-class gap).
+
 ## Dataset screening (why Car Evaluation)
 
 `results/screening.csv` – Car Evaluation is the only dataset that is fully symbolic, noise-free and

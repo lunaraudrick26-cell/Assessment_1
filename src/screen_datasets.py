@@ -11,7 +11,7 @@ For each dataset that could be obtained (Car Evaluation, Credit Risk, Adult) we 
     Numeric attributes are discretised into 5 equal-frequency bins fitted on each training
     fold only.  PRISM is pre-pruned (min_cov=10, min_precision=0.9) on the noisy datasets,
     otherwise it produces thousands of single-instance rules.
-The Food dataset is assessed qualitatively in the paper (no single canonical file / target).
+The Food dataset is assessed qualitatively (no single canonical file / target).
 """
 import json, os, sys, time
 import numpy as np
