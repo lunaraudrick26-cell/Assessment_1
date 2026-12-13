@@ -26,7 +26,6 @@ src/
   run_car_experiments.py  Stage 2: E1 CV comparison, E2 learning curve, E3 label noise, E4 errors
   make_figures.py         result figures
 results/       all CSV/JSON outputs, rule listings, figures
-presentation/  slide deck for the video presentation (script in the presenter notes)
 ```
 
 ## Data
