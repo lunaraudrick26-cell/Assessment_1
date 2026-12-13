@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const {
   Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType,
-  AlignmentType, BorderStyle, SectionType, ShadingType, HeadingLevel, Footer, PageNumber,
+  AlignmentType, BorderStyle, SectionType, ShadingType, HeadingLevel, Footer, PageNumber, ExternalHyperlink,
 } = require("docx");
 const C = require("./content.js");
 
@@ -84,7 +84,18 @@ for (const b of C.blocks) {
 }
 body.push(new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun("References")] }));
 for (const r of C.references) {
-  body.push(new Paragraph({ style: "Ref", children: runs(r) }));
+  // split off URLs so each becomes a real, clickable hyperlink
+  const parts = r.split(/(https:\/\/\S+)/);
+  const kids = [];
+  for (const part of parts) {
+    if (/^https:\/\//.test(part)) {
+      kids.push(new ExternalHyperlink({ link: part,
+        children: [new TextRun({ text: part, style: "Hyperlink", color: "1F4E9E", underline: {} })] }));
+    } else if (part) {
+      kids.push(...runs(part));
+    }
+  }
+  body.push(new Paragraph({ style: "Ref", children: kids }));
 }
 
 const header = [
