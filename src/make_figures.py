@@ -15,7 +15,7 @@ os.makedirs(FIG, exist_ok=True)
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 TXT, TXT2, GRID = "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({
-    "font.family": "DejaVu Sans", "font.size": 7.5, "axes.edgecolor": TXT2, "axes.labelcolor": TXT,
+    "font.family": "sans-serif", "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"], "font.size": 7.5, "axes.edgecolor": TXT2, "axes.labelcolor": TXT,
     "xtick.color": TXT2, "ytick.color": TXT2, "axes.spines.top": False, "axes.spines.right": False,
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "legend.frameon": False,
     "axes.titlesize": 8, "axes.titleweight": "bold", "lines.linewidth": 1.6,
